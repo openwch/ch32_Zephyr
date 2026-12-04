@@ -32,41 +32,30 @@ Boards
 
 .. list-table::
    :header-rows: 1
-   :widths: 38 42 20
+   :widths: 38 62
 
    * - Board target
      - Board
-     - Notes
    * - ``ch32v003evt``
      - CH32V003 EVT
-     -
    * - ``ch32v003f4p6_dev_board``
      - CH32V003F4P6 development board
-     -
    * - ``ch32v006evt``
      - CH32V006 EVT
-     -
    * - ``ch32v103evt``
      - CH32V103 EVT
-     -
    * - ``ch32v203c8t6evt``
      - CH32V203C8T6 EVT
-     -
    * - ``ch32v303vct6_evt``
      - CH32V303VCT6 EVT
-     -
    * - ``ch32v305f_evt_r0``
      - CH32V305F EVT R0
-     -
    * - ``ch32v307v_evt_r1``
      - CH32V307V-EVT-R1
-     - RAM variants: ``/ch32v307/ram_64k``, ``ram_96k``, ``ram_128k``, ``ram_192k``
    * - ``ch32h417evt/ch32h417/v3f``
      - CH32H417EVT (V3F waker)
-     -
    * - ``ch32h417evt/ch32h417/v5f``
      - CH32H417EVT (V5F)
-     -
 
 Features
 --------
