@@ -1,0 +1,64 @@
+/*
+ * Copyright (c) 2026 Liu Changjie
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/pinctrl/ch32h41x-pinctrl.h>
+
+&pinctrl {
+	usart8_default: usart8_default {
+		group1 {
+			pinmux = <USART8_TX_PB4_AF11>;
+			output-high;
+			drive-push-pull;
+			slew-rate = "max-speed-180mhz";
+		};
+	};
+
+	i2c1_default: i2c1_default {
+		group1 {
+			pinmux = <CH32H41X_PINMUX(PB, 6, 4)>, /* PB6, AF4 */
+					 <CH32H41X_PINMUX(PB, 7, 4)>; /* PB7, AF4 */
+			output-high;
+			drive-open-drain;
+		};
+	};
+
+	i2c2_default: i2c2_default {
+		group1 {
+			pinmux = <CH32H41X_PINMUX(PC, 0, 9)>, /* PC0, AF9 */
+					 <CH32H41X_PINMUX(PC, 1, 9)>; /* PC1, AF9 */
+			output-high;
+			drive-open-drain;
+		};
+	};
+
+	spi1_default: spi1_default {
+		group1 {
+			pinmux = <CH32H41X_PINMUX(PA, 5, 5)>,
+					 <CH32H41X_PINMUX(PA, 7, 5)>;
+			output-high;
+			drive-push-pull;
+		};
+
+		group2 {
+			pinmux = <CH32H41X_PINMUX(PA, 6, 5)>;
+			bias-pull-up;
+		};
+	};
+
+	tim2_pwm_default: tim2_pwm_default {
+		group1 {
+			pinmux = <CH32H41X_PINMUX(PA, 0, 1)>;
+			output-high;
+		};
+	};
+
+	adc1_default: adc1_default {
+		group1 {
+			pinmux = <CH32H41X_PINMUX(PA, 0, 0)>; /* PA0 as analog input */
+			bias-high-impedance;
+		};
+	};
+};

@@ -1,0 +1,11 @@
+# WCH CH32H41x ADC driver configuration
+
+# Copyright (c) 2026 Liu Changjie
+# SPDX-License-Identifier: Apache-2.0
+
+config ADC_CH32H41X
+	bool "WCH CH32H41x ADC driver"
+	default y
+	depends on DT_HAS_WCH_CH32H417_ADC_ENABLED
+	help
+	  Enable ADC driver for the WCH CH32H41x series SoC (e.g. CH32H417).
