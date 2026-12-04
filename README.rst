@@ -122,11 +122,6 @@ Recent changes
 * CH32V307 ADC, I2C, SPI and PWM board support.
 * CH32H417EVT V3F/V5F board targets.
 
-Contributing
-------------
-
-See ``CONTRIBUTING.rst``. Bug reports and pull requests are welcome.
-
 License
 -------
 
