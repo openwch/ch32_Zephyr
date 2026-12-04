@@ -133,9 +133,3 @@ License
 This project is licensed under the Apache-2.0 license. See ``LICENSE`` and
 ``README.license`` for details. Imported components may carry other licenses.
 
-Links
------
-
-* `Zephyr documentation <https://docs.zephyrproject.org/>`_
-* `WCH <https://www.wch-ic.com/>`_
-* `openwch/ch32_Zephyr <https://github.com/openwch/ch32_Zephyr>`_
