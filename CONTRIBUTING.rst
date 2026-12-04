@@ -1,39 +1,95 @@
-Contribution Guidelines
-#######################
+Contributing to CH32 Zephyr
+===========================
 
-As an open-source project, we welcome and encourage the community to submit
-patches directly to the project.  In our collaborative open source environment,
-standards and methods for submitting changes help reduce the chaos that can result
-from an active development community.
+Thanks for your interest in improving CH32 support in Zephyr.
 
-This document briefly summarizes the full `Contribution
-Guidelines <http://docs.zephyrproject.org/latest/contribute/index.html>`_
-documentation.
+Where to contribute
+-------------------
 
-* Zephyr uses the permissive open source `Apache 2.0 license`_
-  that allows you to freely use, modify, distribute and sell your own products
-  that include Apache 2.0 licensed software.
+This repository is the WCH CH32 downstream of Zephyr:
 
-* There are some imported or reused components of the Zephyr project that
-  use other licensing and are clearly identified.
+https://github.com/qiyongshuang/ch32_Zephyr
 
-* The Developer Certificate of Origin (DCO) process is followed to
-  ensure developers are following licensing criteria for their
-  contributions, and documented with a ``Signed-off-by`` line in commits.
+* CH32-specific changes (SoC, boards, drivers, devicetree, HAL integration)
+  should be submitted here.
+* Generic Zephyr fixes should go to the upstream project:
 
-* Zephyr development workflow is supported on Linux, macOS, and Windows,
-  (with a few exceptions).
-
-* Source code for the project is maintained in the GitHub repo:
   https://github.com/zephyrproject-rtos/zephyr
 
-* Issue and feature tracking is done using GitHub issues in this repo.
+Workflow
+--------
 
-* A Continuous Integration (CI) system runs on every Pull Request (PR)
-  to verify several aspects of the PR including Git commit formatting,
-  Coding Style, sanity checks builds, and documentation builds.
+1. Fork this repository.
+2. Create a topic branch from ``main``.
+3. Make your changes.
+4. Build and test the affected boards.
+5. Commit your changes with a ``Signed-off-by`` line.
+6. Open a pull request against ``main``.
 
-* The `Zephyr devel mailing list`_ is a great place to engage with the
-  community, ask questions, discuss issues, and help each other.
+Commit messages
+---------------
 
-.. _Zephyr devel mailing list: https://lists.zephyrproject.org/g/devel
+Use a subsystem prefix and a short summary, followed by an optional body and
+the DCO sign-off:
+
+.. code-block:: text
+
+   drivers: adc: wch: add CH32H417 ADC driver
+
+   Add a 12-bit ADC driver for the CH32H417 SoC.
+
+   Signed-off-by: Your Name <you@example.com>
+
+Every commit must contain a ``Signed-off-by`` line certifying the Developer
+Certificate of Origin (DCO). Use ``git commit -s`` to add it automatically.
+
+Coding style
+------------
+
+* Follow the Zephyr coding style.
+* Run ``scripts/checkpatch.pl`` on your patches.
+* Format C sources with ``clang-format`` using the repository ``.clang-format``.
+* Every new file must start with an SPDX license identifier.
+* Devicetree bindings must follow the Zephyr binding conventions.
+
+Adding a board or driver
+------------------------
+
+* Boards go under ``boards/wch/<board>`` with a ``board.yml``, devicetree,
+  defconfig and documentation.
+* Drivers go under the matching ``drivers/<class>`` directory, with a Kconfig
+  entry, a devicetree binding under ``dts/bindings/`` and an entry in
+  ``MAINTAINERS.yml``.
+* Update the board ``.yaml`` ``supported`` list when you add a peripheral.
+
+Testing
+-------
+
+Build the boards affected by your change, for example:
+
+.. code-block:: console
+
+   west build -b ch32v307v_evt_r1 samples/hello_world
+   west build -b ch32h417evt/ch32h417/v5f samples/hello_world
+
+Run ``twister`` for the affected platforms:
+
+.. code-block:: console
+
+   ./scripts/twister -p ch32v307v_evt_r1
+
+Reporting issues
+----------------
+
+Open a GitHub issue and include:
+
+* the board target;
+* the commit you tested (``git rev-parse HEAD``);
+* the build command and the full build log;
+* steps to reproduce the problem.
+
+License
+-------
+
+By contributing, you agree that your contributions are licensed under the
+Apache-2.0 license, unless a file explicitly states otherwise.

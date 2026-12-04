@@ -1,109 +1,152 @@
-.. raw:: html
+WCH CH32 Zephyr
+===============
 
-   <a href="https://www.zephyrproject.org">
-     <p align="center">
-       <picture>
-         <source media="(prefers-color-scheme: dark)" srcset="doc/_static/images/logo-readme-dark.svg">
-         <source media="(prefers-color-scheme: light)" srcset="doc/_static/images/logo-readme-light.svg">
-         <img src="doc/_static/images/logo-readme-light.svg">
-       </picture>
-     </p>
-   </a>
+Overview
+--------
 
-   <a href="https://bestpractices.coreinfrastructure.org/projects/74"><img src="https://bestpractices.coreinfrastructure.org/projects/74/badge"></a>
-   <a href="https://scorecard.dev/viewer/?uri=github.com/zephyrproject-rtos/zephyr"><img src="https://api.securityscorecards.dev/projects/github.com/zephyrproject-rtos/zephyr/badge"></a>
-   <a href="https://github.com/zephyrproject-rtos/zephyr/actions/workflows/twister.yaml?query=branch%3Amain"><img src="https://github.com/zephyrproject-rtos/zephyr/actions/workflows/twister.yaml/badge.svg?event=push"></a>
+This repository is a downstream distribution of the `Zephyr RTOS`_ that adds
+support for WCH CH32 RISC-V microcontrollers. It provides the SoC port, board
+definitions, drivers, devicetree bindings and the WCH HAL integration needed to
+build Zephyr applications for CH32 devices.
 
+CH32-specific changes are maintained here. Generic Zephyr changes should be
+submitted to `zephyrproject-rtos/zephyr`_. The CH32 port is being gradually
+upstreamed.
 
-The Zephyr Project is a scalable real-time operating system (RTOS) supporting
-multiple hardware architectures, optimized for resource constrained devices,
-and built with security in mind.
+.. _Zephyr RTOS: https://www.zephyrproject.org/
+.. _zephyrproject-rtos/zephyr: https://github.com/zephyrproject-rtos/zephyr
 
-The Zephyr OS is based on a small-footprint kernel designed for use on
-resource-constrained systems: from simple embedded environmental sensors and
-LED wearables to sophisticated smart watches and IoT wireless gateways.
+Supported hardware
+------------------
 
-The Zephyr kernel supports multiple architectures, including ARM (Cortex-A,
-Cortex-R, Cortex-M), Intel x86, ARC, Tensilica Xtensa, and RISC-V,
-SPARC, MIPS, and a large number of `supported boards`_.
+SoCs
+~~~~
 
-.. below included in doc/introduction/introduction.rst
+* CH32V003, CH32V006
+* CH32V103
+* CH32V203, CH32V303, CH32V305, CH32V307
+* CH32H417 (dual-core: V3F waker + V5F)
 
+Boards
+~~~~~~
 
-Getting Started
-***************
+.. list-table::
+   :header-rows: 1
+   :widths: 38 42 20
 
-Welcome to Zephyr! See the `Introduction to Zephyr`_ for a high-level overview,
-and the documentation's `Getting Started Guide`_ to start developing.
+   * - Board target
+     - Board
+     - Notes
+   * - ``ch32v003evt``
+     - CH32V003 EVT
+     -
+   * - ``ch32v003f4p6_dev_board``
+     - CH32V003F4P6 development board
+     -
+   * - ``ch32v006evt``
+     - CH32V006 EVT
+     -
+   * - ``ch32v103evt``
+     - CH32V103 EVT
+     -
+   * - ``ch32v203c8t6evt``
+     - CH32V203C8T6 EVT
+     -
+   * - ``ch32v303vct6_evt``
+     - CH32V303VCT6 EVT
+     -
+   * - ``ch32v305f_evt_r0``
+     - CH32V305F EVT R0
+     -
+   * - ``ch32v307v_evt_r1``
+     - CH32V307V-EVT-R1
+     - RAM variants: ``/ch32v307/ram_64k``, ``ram_96k``, ``ram_128k``, ``ram_192k``
+   * - ``ch32h417evt/ch32h417/v3f``
+     - CH32H417EVT (V3F waker)
+     -
+   * - ``ch32h417evt/ch32h417/v5f``
+     - CH32H417EVT (V5F)
+     -
 
-.. start_include_here
+Features
+--------
 
-Community Support
-*****************
+The port includes drivers for:
 
-Community support is provided via mailing lists and Discord; see the Resources
-below for details.
+* GPIO and pinctrl (AFIO)
+* USART/UART, including the SDI console
+* I2C, SPI, PWM
+* ADC (CH32V00x, CH32V30x and CH32H417)
+* DMA, watchdog, timer
+* Ethernet (CH32V307)
+* Clock control and reset
+* Entropy
 
-.. _project-resources:
-
-Resources
-*********
-
-Here's a quick summary of resources to help you find your way around:
-
-Getting Started
+Getting started
 ---------------
 
-  | 📖 `Zephyr Documentation`_
-  | 🚀 `Getting Started Guide`_
-  | 🙋🏽 `Tips when asking for help`_
-  | 💻 `Code samples`_
+1. Install the Zephyr SDK (0.16.9 or later) with the RISC-V toolchain.
 
-Code and Development
---------------------
+2. Create a west workspace from this repository:
 
-  | 🌐 `Source Code Repository`_
-  | 📦 `Releases`_
-  | 🤝 `Contribution Guide`_
+   .. code-block:: console
 
-Community and Support
----------------------
+      west init -m https://github.com/qiyongshuang/ch32_Zephyr.git ch32-workspace
+      cd ch32-workspace
+      west update
 
-  | 💬 `Discord Server`_ for real-time community discussions
-  | 📧 `User mailing list (users@lists.zephyrproject.org)`_
-  | 📧 `Developer mailing list (devel@lists.zephyrproject.org)`_
-  | 📬 `Other project mailing lists`_
-  | 📚 `Project Wiki`_
+3. Build and flash an application:
 
-Issue Tracking and Security
----------------------------
+   .. code-block:: console
 
-  | 🐛 `GitHub Issues`_
-  | 🔒 `Security documentation`_
-  | 🛡️ `Security Advisories Repository`_
-  | ⚠️ Report security vulnerabilities at vulnerabilities@zephyrproject.org
+      west build -b ch32v307v_evt_r1 samples/hello_world
+      west flash
 
-Additional Resources
---------------------
-  | 🌐 `Zephyr Project Website`_
-  | 📺 `Zephyr Tech Talks`_
+   For the CH32H417EVT dual-core board:
 
-.. _Zephyr Project Website: https://www.zephyrproject.org
-.. _Discord Server: https://chat.zephyrproject.org
-.. _supported boards: https://docs.zephyrproject.org/latest/boards/index.html
-.. _Zephyr Documentation: https://docs.zephyrproject.org
-.. _Introduction to Zephyr: https://docs.zephyrproject.org/latest/introduction/index.html
-.. _Getting Started Guide: https://docs.zephyrproject.org/latest/develop/getting_started/index.html
-.. _Contribution Guide: https://docs.zephyrproject.org/latest/contribute/index.html
-.. _Source Code Repository: https://github.com/zephyrproject-rtos/zephyr
-.. _GitHub Issues: https://github.com/zephyrproject-rtos/zephyr/issues
-.. _Releases: https://github.com/zephyrproject-rtos/zephyr/releases
-.. _Project Wiki: https://github.com/zephyrproject-rtos/zephyr/wiki
-.. _User mailing list (users@lists.zephyrproject.org): https://lists.zephyrproject.org/g/users
-.. _Developer mailing list (devel@lists.zephyrproject.org): https://lists.zephyrproject.org/g/devel
-.. _Other project mailing lists: https://lists.zephyrproject.org/g/main/subgroups
-.. _Code samples: https://docs.zephyrproject.org/latest/samples/index.html
-.. _Security documentation: https://docs.zephyrproject.org/latest/security/index.html
-.. _Security Advisories Repository: https://github.com/zephyrproject-rtos/zephyr/security
-.. _Tips when asking for help: https://docs.zephyrproject.org/latest/develop/getting_started/index.html#asking-for-help
-.. _Zephyr Tech Talks: https://www.zephyrproject.org/tech-talks
+   .. code-block:: console
+
+      west build -b ch32h417evt/ch32h417/v5f samples/hello_world
+      west build -b ch32h417evt/ch32h417/v3f samples/hello_world
+
+4. List all supported boards:
+
+   .. code-block:: console
+
+      west boards
+
+Repository layout
+-----------------
+
+.. code-block:: text
+
+   boards/wch/                 board definitions
+   soc/wch/                    SoC support
+   drivers/                    CH32 peripheral drivers
+   dts/riscv/wch/              devicetree
+   zephyr/modules/hal_wch/     WCH HAL integration
+
+Recent changes
+--------------
+
+* CH32H417 ADC driver and devicetree binding.
+* CH32V307 ADC, I2C, SPI and PWM board support.
+* CH32H417EVT V3F/V5F board targets.
+
+Contributing
+------------
+
+See ``CONTRIBUTING.rst``. Bug reports and pull requests are welcome.
+
+License
+-------
+
+This project is licensed under the Apache-2.0 license. See ``LICENSE`` and
+``README.license`` for details. Imported components may carry other licenses.
+
+Links
+-----
+
+* `Zephyr documentation <https://docs.zephyrproject.org/>`_
+* `WCH <https://www.wch-ic.com/>`_
+* `openwch/ch32_Zephyr <https://github.com/openwch/ch32_Zephyr>`_
